@@ -22,12 +22,19 @@ export default function Journey() {
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="relative inline-block mb-4">
-            <img
-              src="/images/brush-stroke.png"
-              alt=""
-              className="absolute inset-0 w-full h-full object-contain"
-            />
-            <h2 className="relative text-2xl md:text-3xl font-bold text-[#E04A00] px-12 py-4">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex">
+              <img
+                src="/images/brush-stroke.png"
+                alt=""
+                className="h-auto -ml-[40%]"
+              />
+              <img
+                src="/images/brush-stroke.png"
+                alt=""
+                className="h-auto -ml-[20%]"
+              />
+            </div>
+            <h2 className="relative text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#E04A00] to-[#FF915C] bg-clip-text text-transparent px-16 py-4">
               Our Journey, Measured
             </h2>
           </div>
