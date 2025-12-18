@@ -6,15 +6,17 @@ const stats = [
 
 export default function Journey() {
   return (
-    <section className="relative py-16 px-4 md:px-8 lg:px-16 bg-gradient-to-r from-[#FF6B35] to-[#ff8c5a]">
-      {/* City Silhouette Background */}
+    <section className="relative py-16 px-4 md:px-8 lg:px-16 bg-gradient-to-r from-[#E04A00] to-[#FF915C]">
+      {/* India Landmarks Background */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute bottom-0 left-0 right-0 w-full"
         style={{
-          backgroundImage: 'url(/images/city-silhouette.png)',
+          backgroundImage: 'url(/images/india-landmarks.png)',
           backgroundRepeat: 'repeat-x',
-          backgroundPosition: 'bottom',
-          backgroundSize: 'auto 60%',
+          backgroundPosition: 'bottom center',
+          backgroundSize: '100% 100%',
+          height: '200px',
+          // opacity: 0.8,
         }}
       />
 
@@ -45,16 +47,16 @@ export default function Journey() {
         </div>
 
         {/* Stats Grid */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-12">
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="bg-[#1a1a5e] rounded-full w-32 h-32 md:w-40 md:h-40 flex flex-col items-center justify-center text-white"
+              className="bg-white/30 backdrop-blur-sm rounded-2xl px-10 py-6 md:px-14 md:py-8 flex flex-col items-center justify-center border border-white/40"
             >
-              <span className="text-3xl md:text-4xl font-bold text-[#22c55e]">
+              <span className="text-3xl md:text-4xl font-bold text-[#E04A00]">
                 {stat.value}
               </span>
-              <span className="text-sm md:text-base">{stat.label}</span>
+              <span className="text-sm md:text-base text-white">{stat.label}</span>
             </div>
           ))}
         </div>
