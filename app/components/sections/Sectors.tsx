@@ -8,6 +8,7 @@ const sectors = ['Payments', 'Financial Services', 'ONDC Logistics'];
 const sectorContent = {
   Payments: {
     subTabs: ['Indipe', 'Indiconnect', 'IndiNXT'],
+    subTabImages: ['/images/indipe-person.png', '/images/indiconnect-person.png', '/images/indinxt-person.png'],
     category: 'Wealth tech',
     title: 'Seamless wealth creation and digital payments for all',
     description: 'Empowering individuals with secure, user-friendly financial tools. From UPI transactions to personalized wealth management, we make financial growth accessible to everyone',
@@ -24,6 +25,7 @@ const sectorContent = {
   },
   'Financial Services': {
     subTabs: ['Sec2Pay', 'Indikendra'],
+    subTabImages: ['/images/sec2pay-person.png', '/images/indikendra-person.png'],
     category: 'Whitelabel Fintech Infrastructure',
     title: 'Sec2Pay empowers institutions to launch fintech services under their own brand',
     description: 'From prepaid cards to payments, lending, and more. A compliant, modular platform to scale financial inclusion.',
@@ -40,6 +42,7 @@ const sectorContent = {
   },
   'ONDC Logistics': {
     subTabs: ['IndiSpeed'],
+    subTabImages: ['/images/indispeed-person.png'],
     category: 'Smarter Logistics for Bharat',
     title: 'ONDC-powered courier and delivery orchestration platform.',
     description: 'IndiSpeed enables D2C brands, enterprises, and sellers to ship faster, smarter, and at scale.',
@@ -110,7 +113,7 @@ export default function Sectors() {
         </div>
 
         {/* Content Card */}
-        <div className="bg-gradient-to-br from-[#FDF6F0] via-[#FEF4EC] to-[#F5E6DC] rounded-3xl p-6 md:p-10 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#FECCB2] to-[#FFFFFF] rounded-3xl p-6 md:p-10 relative overflow-hidden">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             {/* Left Content */}
             <div className="relative z-10">
@@ -120,10 +123,10 @@ export default function Sectors() {
                   <button
                     key={subTab}
                     onClick={() => setActiveSubTab(index)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                    className={`px-4 py-1.5 rounded-[8px] text-sm font-medium border transition-all ${
                       activeSubTab === index
-                        ? 'bg-[#0252D4] text-white border-[#0252D4]'
-                        : 'bg-white text-[#0252D4] border-[#0252D4] hover:bg-[#0252D4]/10'
+                        ? 'bg-[#1a1a5e] text-white border-[#1a1a5e]'
+                        : ' text-[#1a1a5e] border-[#1a1a5e] hover:bg-[#1a1a5e]/10'
                     }`}
                   >
                     {subTab}
@@ -169,7 +172,7 @@ export default function Sectors() {
             {/* Right Image */}
             <div className="relative h-64 md:h-80 flex items-center justify-center">
               <Image
-                src={content.image}
+                src={content.subTabImages?.[activeSubTab] || content.image}
                 alt={content.category}
                 fill
                 className="object-contain object-center"
