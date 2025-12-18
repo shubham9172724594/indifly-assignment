@@ -7,44 +7,64 @@ const sectors = ['Payments', 'Financial Services', 'ONDC Logistics'];
 
 const sectorContent = {
   Payments: {
-    title: 'Wealth tech',
-    subtitle: 'Seamless wealth creation and digital payments for all',
-    description: 'Empowering individuals with secure, user-friendly financial tools. From UPI transactions to personalized wealth management, we make financial growth accessible to everyone.',
+    subTabs: ['Indipe', 'Indiconnect', 'IndiNXT'],
+    category: 'Wealth tech',
+    title: 'Seamless wealth creation and digital payments for all',
+    description: 'Empowering individuals with secure, user-friendly financial tools. From UPI transactions to personalized wealth management, we make financial growth accessible to everyone',
     features: [
       'User-friendly mutual fund investments',
-      'Secure UPI-enabled transactions',
+      'Secure UPI transactions',
       'Advanced portfolio tracking tools',
       'Personalized financial guidance',
       'Partner program for mutual fund distribution',
     ],
+    primaryButton: 'Install the App',
+    secondaryButton: 'Explore More',
+    image: '/images/sectors-payments.png',
   },
   'Financial Services': {
-    title: 'Financial Services',
-    subtitle: 'Comprehensive financial solutions for modern India',
-    description: 'End-to-end financial services designed for the digital age.',
+    subTabs: ['Sec2Pay', 'Indikendra'],
+    category: 'Whitelabel Fintech Infrastructure',
+    title: 'Sec2Pay empowers institutions to launch fintech services under their own brand',
+    description: 'From prepaid cards to payments, lending, and more. A compliant, modular platform to scale financial inclusion.',
     features: [
-      'Lending solutions',
-      'Insurance products',
-      'Investment advisory',
-      'Corporate banking',
+      'White-label payment solutions',
+      'Prepaid cards & wallets',
+      'Micro-ATM & AePS',
+      'Lending & credit enablement',
+      'Enterprise-grade compliance & security',
     ],
+    primaryButton: 'Partner with us',
+    secondaryButton: 'Explore More',
+    image: '/images/sectors-financial.png',
   },
   'ONDC Logistics': {
-    title: 'ONDC Logistics',
-    subtitle: 'Powering the open network for digital commerce',
-    description: 'Building logistics infrastructure for the ONDC ecosystem.',
+    subTabs: ['IndiSpeed'],
+    category: 'Smarter Logistics for Bharat',
+    title: 'ONDC-powered courier and delivery orchestration platform.',
+    description: 'IndiSpeed enables D2C brands, enterprises, and sellers to ship faster, smarter, and at scale.',
     features: [
-      'Last-mile delivery',
-      'Warehouse management',
-      'Order fulfillment',
-      'Real-time tracking',
+      'API-first logistics integration',
+      'Bulk dispatch via enterprise dashboard',
+      'ONDC-ready multi-channel plugins',
+      'Intercity & hyperlocal delivery',
+      'Transparent pricing & SLA tracking',
     ],
+    primaryButton: 'Partner with us',
+    secondaryButton: 'Explore More',
+    image: '/images/sectors-logistics.png',
   },
 };
 
 export default function Sectors() {
   const [activeTab, setActiveTab] = useState('Payments');
+  const [activeSubTab, setActiveSubTab] = useState(0);
   const content = sectorContent[activeTab as keyof typeof sectorContent];
+
+  const handleTabChange = (sector: string) => {
+    setActiveTab(sector);
+    setActiveSubTab(0);
+  };
 
   return (
     <section className="py-16 px-4 md:px-8 lg:px-16 bg-white">
@@ -77,7 +97,7 @@ export default function Sectors() {
           {sectors.map((sector) => (
             <button
               key={sector}
-              onClick={() => setActiveTab(sector)}
+              onClick={() => handleTabChange(sector)}
               className={`px-8 py-2 rounded-[16px] font-medium transition-all ${
                 activeTab === sector
                   ? 'bg-[#0252D4] text-white shadow-md'
@@ -89,41 +109,76 @@ export default function Sectors() {
           ))}
         </div>
 
-        {/* Content */}
-        <div className="bg-gray-50 rounded-2xl p-8 md:p-12">
+        {/* Content Card */}
+        <div className="bg-gradient-to-br from-[#FDF6F0] via-[#FEF4EC] to-[#F5E6DC] rounded-3xl p-6 md:p-10 relative overflow-hidden">
           <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <span className="text-sm text-gray-500 mb-2 block">Wealth tech</span>
-              <h3 className="text-2xl md:text-3xl font-bold text-[#1a1a5e] mb-4">
-                {content.subtitle}
+            {/* Left Content */}
+            <div className="relative z-10">
+              {/* Sub-tabs */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {content.subTabs.map((subTab, index) => (
+                  <button
+                    key={subTab}
+                    onClick={() => setActiveSubTab(index)}
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                      activeSubTab === index
+                        ? 'bg-[#0252D4] text-white border-[#0252D4]'
+                        : 'bg-white text-[#0252D4] border-[#0252D4] hover:bg-[#0252D4]/10'
+                    }`}
+                  >
+                    {subTab}
+                  </button>
+                ))}
+              </div>
+
+              {/* Category */}
+              <p className="text-[#E04A00] font-semibold text-sm mb-2">{content.category}</p>
+
+              {/* Title */}
+              <h3 className="text-xl md:text-2xl font-bold text-[#1a1a5e] mb-3 leading-tight">
+                {content.title}
               </h3>
-              <p className="text-gray-600 mb-6">{content.description}</p>
-              <ul className="space-y-2 mb-8">
+
+              {/* Description */}
+              <p className="text-gray-600 text-sm mb-4">{content.description}</p>
+
+              {/* Features */}
+              <ul className="space-y-1.5 mb-6">
                 {content.features.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-2 text-gray-700">
-                    <span className="text-[#FF6B35]">•</span>
+                  <li key={index} className="flex items-start gap-2 text-gray-700 text-sm">
+                    <span className="text-[#1a1a5e] mt-1">•</span>
                     {feature}
                   </li>
                 ))}
               </ul>
-              <div className="flex gap-4">
-                <button className="bg-[#FF6B35] text-white px-6 py-2 rounded-full hover:bg-[#e55a2b] transition-colors">
-                  Install the App
+
+              {/* Buttons */}
+              <div className="flex flex-wrap gap-3">
+                <button className="bg-[#E04A00] text-white px-6 py-2.5 rounded-full font-medium hover:bg-[#c94000] transition-colors">
+                  {content.primaryButton}
                 </button>
-                <button className="border border-gray-300 px-6 py-2 rounded-full hover:border-[#2563eb] transition-colors">
-                  Explore More →
+                <button className="border border-gray-300 bg-white text-[#1a1a5e] px-6 py-2.5 rounded-full font-medium hover:border-[#0252D4] transition-colors flex items-center gap-2">
+                  {content.secondaryButton}
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
                 </button>
               </div>
             </div>
-            <div className="relative h-64 md:h-80">
+
+            {/* Right Image */}
+            <div className="relative h-64 md:h-80 flex items-center justify-center">
               <Image
-                src="/images/sectors-illustration.png"
-                alt="Sector illustration"
+                src={content.image}
+                alt={content.category}
                 fill
-                className="object-contain"
+                className="object-contain object-center"
               />
             </div>
           </div>
+
+          {/* Decorative circle */}
+          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-[#F5DED0]/50 -z-0"></div>
         </div>
       </div>
     </section>
