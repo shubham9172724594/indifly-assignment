@@ -51,12 +51,12 @@ export default function Journey() {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="bg-white/30 backdrop-blur-sm rounded-2xl px-10 py-6 md:px-14 md:py-8 flex flex-col items-center justify-center border border-white/40"
+              className="bg-white/20 backdrop-blur-sm rounded-2xl px-8 py-4 md:px-12 md:py-5 flex flex-col items-center justify-center border border-white/80"
             >
-              <span className="text-3xl md:text-4xl font-bold text-[#E04A00]">
+              <span className="text-2xl md:text-3xl font-bold text-white">
                 {stat.value}
               </span>
-              <span className="text-sm md:text-base text-white">{stat.label}</span>
+              <span className="text-sm text-white">{stat.label}</span>
             </div>
           ))}
         </div>
