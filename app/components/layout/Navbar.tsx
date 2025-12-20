@@ -38,17 +38,14 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <button className="bg-[#FF6B35] hover:bg-[#e55a2b] text-white rounded-full p-2 transition-colors flex-shrink-0">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+            <button className="bg-white hover:bg-gray-50 rounded-full p-3 transition-colors flex-shrink-0 shadow-md border border-gray-100">
+              <img src="/images/search-icon.png" alt="Search" className="w-5 h-5" />
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             className="md:hidden text-[#01295C]"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isMenuOpen ? (
@@ -62,20 +59,6 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden mt-4 mx-4 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-lg">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="block py-2 text-[#01295C] hover:text-[#FF6B35]"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
-      )}
     </nav>
   );
 }
