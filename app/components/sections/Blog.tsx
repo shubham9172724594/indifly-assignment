@@ -44,7 +44,7 @@ export default function Blog() {
         </div>
 
         {/* Blog Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 px-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-20">
           {blogPosts.map((post) => (
             <article
               key={post.id}

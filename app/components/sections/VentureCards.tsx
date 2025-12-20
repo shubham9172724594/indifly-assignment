@@ -50,10 +50,14 @@ export default function VentureCards() {
           </div>
 
           {/* inCORE Card */}
-          <div className="bg-[#E54D26] rounded-2xl p-3 flex items-center justify-center h-16">
-            <h2 className="text-lg font-bold text-white">
-              in<span className="inline-flex items-center">C<span className="inline-block w-1.5 h-1.5 rounded-full border-2 border-white mx-0.5"></span>RE</span>
-            </h2>
+          <div className="rounded-2xl overflow-hidden h-16">
+            <Image
+              src="/images/incore-card.png"
+              alt="inCORE"
+              width={200}
+              height={64}
+              className="w-full h-full object-cover"
+            />
           </div>
 
           {/* INDsights Card */}

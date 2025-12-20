@@ -36,7 +36,7 @@ export default function Journey() {
                 className="h-auto -ml-[20%]"
               />
             </div>
-            <h2 className="relative text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#E04A00] to-[#FF915C] bg-clip-text text-transparent px-16 py-4">
+            <h2 className="relative text-lg md:text-3xl font-bold bg-gradient-to-r from-[#E04A00] to-[#FF915C] bg-clip-text text-transparent px-16 py-4">
               Our Journey, Measured
             </h2>
           </div>
