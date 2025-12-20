@@ -30,10 +30,10 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#1a1a5e] text-white py-12 px-4 md:px-8 lg:px-16 overflow-hidden">
+    <footer className="relative bg-gradient-to-t from-[#0a0a2e] via-[#0f1540] via-30% to-[#01295C] text-white py-12 pb-[80px] px-4 md:px-8 lg:px-16 overflow-hidden">
       {/* Badhna Aasaan Hai Watermark */}
-      <div className="absolute bottom-0 left-0 right-0 w-full pointer-events-none overflow-hidden">
-        <p className="text-[#0f0f3d] text-[80px] md:text-[120px] lg:text-[150px] font-bold whitespace-nowrap tracking-wide">
+      <div className="absolute -bottom-[40px] md:-bottom-[60px] lg:-bottom-[80px] left-0 right-0 w-full pointer-events-none">
+        <p className="text-center text-[#092b57] text-[80px] md:text-[120px] lg:text-[150px] font-bold whitespace-nowrap tracking-wide">
           Badhna Aasaan Hai
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.home.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-gray-400 hover:text-[#FF6B35] text-sm transition-colors">
+                  <Link href={link.href} className="text-white hover:text-[#FF6B35] text-sm transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -84,7 +84,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.inCore.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-gray-400 hover:text-[#FF6B35] text-sm transition-colors">
+                  <Link href={link.href} className="text-white hover:text-[#FF6B35] text-sm transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -98,7 +98,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-gray-400 hover:text-[#FF6B35] text-sm transition-colors">
+                  <Link href={link.href} className="text-white hover:text-[#FF6B35] text-sm ">
                     {link.name}
                   </Link>
                 </li>
