@@ -3,63 +3,87 @@ import Link from 'next/link';
 
 export default function VentureCards() {
   return (
-    <section className="relative  z-20 px-4 md:px-8 lg:py-16 pb-16 bg-gradient-to-b from-[#07172C] to-[#07172C]">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Our Ventures Card */}
-          <div className="bg-white rounded-2xl p-6 shadow-lg bg-gradient-to-br from-[#FCEEE8] to-[#A17F71]">
-            <h2 className="text-2xl font-bold text-[#1a1a5e] mb-2">
-              Our<br /><span className="text-[#2563eb]">Ventures</span>
-            </h2>
-            <p className="text-gray-600 text-sm mb-4">
-              Learn more about our portfolio brands in the <span className="font-semibold">BFSI sector</span> in India.
-            </p>
-            <Link
-              href="#ventures"
-              className="inline-flex items-center gap-2 bg-[#2563eb] text-white px-4 py-2 rounded-full text-sm hover:bg-[#1d4ed8] transition-colors"
-            >
-              Know More
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
+    <section className="relative z-20 px-4 md:px-8 lg:px-16 py-8 lg:py-16 bg-[#07172C]">
+      <div className="max-w-3xl mx-auto">
+        {/* Desktop & Tablet - Use the designed image */}
+        <div className="hidden md:block">
+          <Image
+            src="/images/venture-cards.png"
+            alt="Our Ventures - Learn more about our portfolio brands in the BFSI sector in India"
+            width={900}
+            height={280}
+            className="w-full h-auto"
+            priority
+          />
+        </div>
+
+        {/* Mobile Layout - Simplified cards */}
+        <div className="grid md:hidden grid-cols-2 gap-3 relative">
+          {/* Our Ventures Card - Full width */}
+          <div className="col-span-2 rounded-2xl p-5 bg-[#F5EBE6] relative min-h-[160px]">
+            <div className="max-w-[55%]">
+              <h2 className="text-lg font-bold text-[#1a1a5e] leading-tight mb-2">
+                Our<br /><span className="text-[#2563eb] italic">Ventures</span>
+              </h2>
+              <p className="text-gray-600 text-xs mb-3">
+                Learn more about our portfolio brands in the <span className="font-semibold">BFSI sector</span> in India.
+              </p>
+              <Link
+                href="#ventures"
+                className="inline-flex items-center gap-2 bg-[#1a3a6e] text-white px-4 py-2 rounded-full text-xs font-medium"
+              >
+                Know More
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            </div>
+            {/* Person image on mobile */}
+            <div className="absolute right-0 bottom-0 w-[120px] h-[150px]">
+              <Image
+                src="/images/person.png"
+                alt="Team member"
+                fill
+                className="object-contain object-bottom"
+              />
+            </div>
           </div>
 
           {/* inCORE Card */}
-          <div className="bg-[#FF6B35] rounded-2xl p-6 flex items-center justify-center">
-            <h2 className="text-3xl font-bold text-white">
-              in<span className="font-normal">CORE</span>
+          <div className="bg-[#E54D26] rounded-2xl p-3 flex items-center justify-center h-16">
+            <h2 className="text-lg font-bold text-white">
+              in<span className="inline-flex items-center">C<span className="inline-block w-1.5 h-1.5 rounded-full border-2 border-white mx-0.5"></span>RE</span>
             </h2>
           </div>
 
           {/* INDsights Card */}
-          <div className="bg-[#2563eb] rounded-2xl p-6 flex items-center justify-center">
-            <h2 className="text-3xl font-bold text-white">INDsights</h2>
-          </div>
-
-          {/* Person Image Card */}
-          <div className="bg-gray-100 rounded-2xl overflow-hidden relative h-48 md:h-auto">
-            <Image
-              src="/images/person.jpg"
-              alt="Team member"
-              fill
-              className="object-cover"
-            />
+          <div className="bg-[#2563eb] rounded-2xl p-3 flex items-center justify-center h-16">
+            <h2 className="text-lg font-bold text-white">INDsights</h2>
           </div>
 
           {/* Become our Partner Card */}
-          <div className="bg-white rounded-2xl p-6 border-2 border-[#FF6B35] flex items-center justify-center">
-            <Link href="#partner" className="text-xl font-bold text-[#FF6B35] hover:underline">
-              Become our<br />Partner
-              <span className="inline-block ml-2">→</span>
+          <div className="bg-[#DCEEF8] rounded-2xl p-3 flex flex-col justify-center">
+            <Link href="#partner">
+              <span className="text-[#1a1a5e] text-xs font-semibold block">Become our</span>
+              <span className="text-[#2563eb] text-base font-bold flex items-center gap-1">
+                Partner
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
             </Link>
           </div>
 
           {/* Get in Touch Card */}
-          <div className="bg-white rounded-2xl p-6 border-2 border-[#2563eb] flex items-center justify-center">
-            <Link href="#contact" className="text-xl font-bold text-[#2563eb] hover:underline">
-              Get in<br />Touch
-              <span className="inline-block ml-2">→</span>
+          <div className="bg-[#FDF0E9] rounded-2xl p-3 flex flex-col justify-center">
+            <Link href="#contact">
+              <span className="text-[#1a1a5e] text-xs font-semibold block">Get in</span>
+              <span className="text-[#E54D26] text-base font-bold flex items-center gap-1">
+                Touch
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
             </Link>
           </div>
         </div>

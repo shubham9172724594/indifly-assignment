@@ -93,7 +93,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 px-4 md:px-8 lg:px-16 bg-[#1a1a5e]">
+    <section id="contact" className="py-16 px-4 md:px-8 lg:px-16 bg-[#01295C]">
       <div className="max-w-5xl mx-auto">
         <div className="bg-[#345077] rounded-3xl p-8 md:p-12">
           <div className="grid md:grid-cols-2 gap-12 items-start">
